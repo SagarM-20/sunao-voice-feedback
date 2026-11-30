@@ -2434,22 +2434,13 @@ export default function App() {
           sourceTag = 'browser_speech';
           structuredAnalysis = fallbackAnalyzeTranscript(finalTranscript, finalDetectedLang);
         } else if (recordingSeconds >= 2) {
-          finalTranscript = `[Spoken ${preferredUiLang} voice feedback (${recordingSeconds}s audio recorded)]`;
-          finalEnglish = `Customer shared ${recordingSeconds}s spoken feedback in ${preferredUiLang} (${EMOJI_RATINGS.find((e) => e.value === (selectedRating || 4))?.label || "Good"} experience).`;
-          finalDetectedLang = preferredUiLang;
-          finalBaseLang = preferredUiLang;
-          setLastTranscriptionSource('audio_captured');
-          sourceTag = 'audio_captured';
-          structuredAnalysis = {
-            detectedLanguage: preferredUiLang,
-            englishTranslation: finalEnglish,
-            overallSentiment: (selectedRating || 4) >= 4 ? 'positive' : (selectedRating || 4) === 3 ? 'mixed' : 'negative',
-            complaintSeverity: (selectedRating || 4) <= 2 ? 'high' : (selectedRating || 4) === 3 ? 'medium' : 'low',
-            aspects: [{ aspect: 'Overall Experience', sentiment: (selectedRating || 4) >= 4 ? 'positive' : 'negative', detail: `${recordingSeconds}s voice note captured on mobile` }],
-            complaints: (selectedRating || 4) <= 3 ? ['Customer flagged an area for improvement via voice note'] : [],
-            suggestions: ['Listen to attached voice recording on Owner Dashboard'],
-            recommendedAction: (selectedRating || 4) <= 3 ? 'Review mobile voice recording and follow up on store service.' : 'Share positive voice feedback with store staff.'
-          };
+          setDetectedLanguage(preferredUiLang);
+          setBaseLanguage(preferredUiLang);
+          setTranscriptText('');
+          setEnglishTranslation('');
+          setLastTranscriptionSource('mobile_audio_review');
+          setCustomerStep('review');
+          return;
         } else {
           setCustomerStep('noisy_error');
           return;
