@@ -6,9 +6,9 @@
 
 This project starts with a single command and **does not require any API keys or a `.env` file** to run.
 
-    git clone https://github.com/SagarM-20/sunao-voice-feedback.git
-cd sunao-voice-feedback
-docker compose up --build
+        git clone https://github.com/SagarM-20/sunao-voice-feedback.git
+    cd sunao-voice-feedback
+    docker compose up --build
 
 Once the container starts, open your browser at **http://localhost:3000**.
 
